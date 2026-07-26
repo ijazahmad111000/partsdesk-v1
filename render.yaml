@@ -1,0 +1,24 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+# Deploy with: Render Dashboard → New → Blueprint → point at this repo.
+# Database is NOT defined here since you're using Neon; set DATABASE_URL
+# manually (see below) after creating your Neon project.
+services:
+  - type: web
+    name: partsdesk-backend
+    runtime: node
+    rootDir: backend
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false          # paste your Neon connection string in the Render dashboard
+      - key: JWT_SECRET
+        generateValue: true  # Render will generate a strong random secret
+      - key: JWT_EXPIRES_IN
+        value: 8h
+      - key: CORS_ORIGIN
+        sync: false          # your Vercel URL(s), comma-separated, set after the frontend is deployed
